@@ -1,9 +1,14 @@
 import React, { useEffect, useRef } from 'react';
 
-type P = { x: number; y: number; r: number; vx: number; vy: number; a: number; tw: number; ts: number };
+type P = { c: string; x: number; y: number; r: number; vx: number; vy: number; a: number; tw: number; ts: number };
 
-// Single colour for every particle (matches the red INSANE theme)
-const COLOR = '255,40,60';
+// Mixed palette: mostly purple/cyan/pink, red only a small accent
+const PALETTE = [
+  '150,90,255', '150,90,255', '150,90,255', '150,90,255',
+  '24,184,255', '24,184,255', '24,184,255',
+  '255,68,204', '255,68,204',
+  '255,40,60',
+];
 
 export const CyberBackground: React.FC = () => {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -19,12 +24,13 @@ export const CyberBackground: React.FC = () => {
     let parts: P[] = [];
 
     const make = (initial: boolean): P => ({
+      c: PALETTE[Math.floor(Math.random() * PALETTE.length)],
       x: initial ? Math.random() * w : -10,
       y: Math.random() * h,
-      r: 0.6 + Math.random() * 1.6, // small but clearly visible
-      vx: 12 + Math.random() * 38, // slide sideways
+      r: 0.5 + Math.random() * 1.1,
+      vx: 6 + Math.random() * 16, // slow smooth drift
       vy: (Math.random() - 0.5) * 6,
-      a: 0.55 + Math.random() * 0.45,
+      a: 0.35 + Math.random() * 0.4,
       tw: Math.random() * Math.PI * 2,
       ts: 0.8 + Math.random() * 1.6,
     });
@@ -38,7 +44,7 @@ export const CyberBackground: React.FC = () => {
       canvas.style.width = w + 'px';
       canvas.style.height = h + 'px';
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.min(280, Math.max(120, Math.floor((w * h) / 3500)));
+      const count = Math.min(70, Math.max(28, Math.floor((w * h) / 14000)));
       parts = Array.from({ length: count }, () => make(true));
     };
 
@@ -60,9 +66,9 @@ export const CyberBackground: React.FC = () => {
         const alpha = p.a * (0.6 + 0.4 * Math.sin(p.tw));
         const rad = p.r * 4.5;
         const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, rad);
-        g.addColorStop(0, `rgba(${COLOR},${alpha})`);
-        g.addColorStop(0.4, `rgba(${COLOR},${alpha * 0.4})`);
-        g.addColorStop(1, `rgba(${COLOR},0)`);
+        g.addColorStop(0, `rgba(${p.c},${alpha})`);
+        g.addColorStop(0.4, `rgba(${p.c},${alpha * 0.4})`);
+        g.addColorStop(1, `rgba(${p.c},0)`);
         ctx.fillStyle = g;
         ctx.beginPath();
         ctx.arc(p.x, p.y, rad, 0, Math.PI * 2);
@@ -97,9 +103,11 @@ export const CyberBackground: React.FC = () => {
 
   return (
     <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-      <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-[#7b2eda]/20 blur-[120px] rounded-full" />
-      <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-[#ff3333]/10 blur-[120px] rounded-full" />
-      <div className="absolute top-[40%] right-[10%] w-[20%] h-[20%] bg-[#ff44cc]/10 blur-[100px] rounded-full" />
+      <div className="aurora aurora-a" />
+      <div className="aurora aurora-b" />
+      <div className="aurora aurora-c" />
+      <div className="bg-grid" />
+      <div className="light-sweep" />
       <canvas ref={ref} className="absolute inset-0" />
     </div>
   );
