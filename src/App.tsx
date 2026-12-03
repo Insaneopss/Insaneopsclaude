@@ -6,6 +6,7 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { BuyModal } from './components/BuyModal';
 import { PageTitle } from './components/PageTitle';
+import { PremiumIntro } from './components/PremiumIntro';
 
 // Pages
 import { Home } from './pages/Home';
@@ -75,6 +76,7 @@ export default function App() {
     <div className="min-h-screen flex flex-col selection:bg-primary selection:text-white overflow-x-hidden bg-[#0a0a0f] relative">
       {/* Dynamic SEO Titles */}
       <PageTitle currentRoute={currentRoute} />
+      <PremiumIntro />
 
       {/* Cyber Ambient Glowing Lights */}
       <CyberBackground />

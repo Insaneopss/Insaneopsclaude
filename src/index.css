@@ -132,34 +132,3 @@
     linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
 }
-
-
-/* ---- Smooth background motion graphics ---- */
-.aurora { position:absolute; border-radius:9999px; filter:blur(110px); will-change:transform; }
-.aurora-a { top:-15%; left:-10%; width:45%; height:45%; background:rgba(123,46,218,.28); animation:driftA 22s ease-in-out infinite alternate; }
-.aurora-b { bottom:-15%; right:-10%; width:45%; height:45%; background:rgba(24,184,255,.16); animation:driftB 26s ease-in-out infinite alternate; }
-.aurora-c { top:35%; left:35%; width:25%; height:25%; background:rgba(255,68,204,.12); animation:driftC 30s ease-in-out infinite alternate; }
-@keyframes driftA { to { transform:translate(30vw,18vh) scale(1.2); } }
-@keyframes driftB { to { transform:translate(-28vw,-16vh) scale(1.15); } }
-@keyframes driftC { to { transform:translate(-18vw,14vh) scale(1.4); } }
-
-.bg-grid {
-  position:absolute; inset:0; opacity:.5;
-  background-image:linear-gradient(rgba(150,90,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(150,90,255,.07) 1px,transparent 1px);
-  background-size:56px 56px;
-  mask-image:radial-gradient(ellipse at center,#000 20%,transparent 75%);
-  -webkit-mask-image:radial-gradient(ellipse at center,#000 20%,transparent 75%);
-  animation:gridMove 18s linear infinite;
-}
-@keyframes gridMove { to { background-position:56px 56px; } }
-
-.light-sweep {
-  position:absolute; top:0; bottom:0; width:40%; left:-50%;
-  background:linear-gradient(100deg,transparent,rgba(150,120,255,.07),transparent);
-  animation:sweep 11s ease-in-out infinite;
-}
-@keyframes sweep { 0%{left:-50%} 100%{left:130%} }
-
-@media (prefers-reduced-motion: reduce) {
-  .aurora,.bg-grid,.light-sweep { animation:none; }
-}

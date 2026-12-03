@@ -26,10 +26,7 @@ export const Home: React.FC<HomeProps> = ({ onNavigate }) => {
       {/* Bottom Grid: 3 Product Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <motion.div
-          initial={{ opacity: 0, y: 36, scale: 0.96 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.00, ease: [0.22, 1, 0.36, 1] }}
-          whileHover={{ y: -8, scale: 1.02 }}
+          whileHover={{ y: -5 }}
           className="rounded-2xl border border-[#FF0000]/60 shadow-[0_0_25px_rgba(255,0,0,0.3)] hover:shadow-[0_0_35px_rgba(255,0,0,0.55)] bg-[#080507]/10 p-6 md:p-7 flex flex-col justify-between transition-all duration-300 relative overflow-hidden group"
         >
           <div>
@@ -58,10 +55,7 @@ export const Home: React.FC<HomeProps> = ({ onNavigate }) => {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 36, scale: 0.96 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-          whileHover={{ y: -8, scale: 1.02 }}
+          whileHover={{ y: -5 }}
           className="rounded-2xl border border-[#18B8FF]/60 shadow-[0_0_25px_rgba(24,184,255,0.25)] hover:shadow-[0_0_35px_rgba(24,184,255,0.5)] bg-[#080507]/10 p-6 md:p-7 flex flex-col justify-between transition-all duration-300 relative overflow-hidden group"
         >
           <div>
@@ -91,10 +85,7 @@ export const Home: React.FC<HomeProps> = ({ onNavigate }) => {
 
         {/* Card 2: FREE SENSI */}
         <motion.div
-          initial={{ opacity: 0, y: 36, scale: 0.96 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
-          whileHover={{ y: -8, scale: 1.02 }}
+          whileHover={{ y: -5 }}
           className="rounded-2xl border border-purple-600/60 shadow-[0_0_25px_rgba(168,85,247,0.25)] hover:shadow-[0_0_35px_rgba(168,85,247,0.45)] bg-[#07050A]/10 p-6 md:p-7 flex flex-col justify-between transition-all duration-300 relative overflow-hidden group"
         >
           <div>
